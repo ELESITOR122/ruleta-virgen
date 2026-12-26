@@ -18,8 +18,16 @@ public class Ruleta implements ModInitializer {
     @Override
     public void onInitialize() {
         PayloadTypeRegistry.playS2C().register(FxPayload.ID, FxPayload.CODEC);
+        PayloadTypeRegistry.playS2C().register(CinePayload.ID, CinePayload.CODEC);
         PayloadTypeRegistry.playC2S().register(GestoPayload.ID, GestoPayload.CODEC);
 
+        net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_SERVER_TICK.register(server -> Cine.tick());
+        CommandRegistrationCallback.EVENT.register((dispatcher, access, env) -> dispatcher.register(
+            CommandManager.literal("rvcine").requires(s -> s.hasPermissionLevel(2))
+                .then(CommandManager.argument("escena", StringArgumentType.word()).executes(ctx -> {
+                    Cine.orden(ctx.getSource(), StringArgumentType.getString(ctx, "escena"));
+                    return 1;
+                }))));
         CommandRegistrationCallback.EVENT.register((dispatcher, access, env) -> dispatcher.register(
             CommandManager.literal("rvfx").requires(s -> s.hasPermissionLevel(2))
                 .then(CommandManager.argument("quien", EntityArgumentType.entities())

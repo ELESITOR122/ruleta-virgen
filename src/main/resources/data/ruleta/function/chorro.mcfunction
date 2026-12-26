@@ -7,3 +7,5 @@ execute anchored eyes positioned ^ ^ ^ run tp @e[type=item_display,tag=rv.pistol
 execute if score #propio rv.v matches 0 run rvfx @s aim
 execute if score #propio rv.v matches 1 run rvfx @s aimself
 playsound minecraft:item.armor.equip_leather master @a ~ ~ ~ 1 1.2
+function ruleta:remate
+execute unless score #pausa rv.v matches 1.. run rvcine duelo

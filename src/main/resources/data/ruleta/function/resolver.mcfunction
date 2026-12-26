@@ -1,4 +1,5 @@
 scoreboard players set #anim rv.v 0
+stopsound @a player ruleta:latidos
 kill @e[type=item_display,tag=rv.pistolafx]
 scoreboard players set #turbo rv.v 0
 scoreboard players set #sigue rv.v 0

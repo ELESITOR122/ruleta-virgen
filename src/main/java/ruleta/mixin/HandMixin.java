@@ -24,8 +24,10 @@ public abstract class HandMixin {
     @Inject(method = "renderItem(FLnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/VertexConsumerProvider$Immediate;Lnet/minecraft/client/network/ClientPlayerEntity;I)V",
             at = @At("HEAD"), cancellable = true)
     private void ruleta$manos(float tickDelta, MatrixStack m, VertexConsumerProvider.Immediate v, ClientPlayerEntity player, int light, CallbackInfo ci) {
+        if (ruleta.client.CineCliente.activa()) { ci.cancel(); return; }
         Anim.Estado e = Anim.de(player.getId());
         if (e == null) return;
+        if (e.tipo().equals("enojado")) return;
         ci.cancel();
         float s = e.suave();
         float t = e.t();

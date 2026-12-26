@@ -6,7 +6,8 @@
   "CameraMixin",
   "FovMixin",
   "HandMixin",
-  "PoseMixin"
+  "PoseMixin",
+  "HudMixin"
  ],
  "injectors": {
   "defaultRequire": 1

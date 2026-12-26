@@ -25,3 +25,8 @@ effect clear @a minecraft:resistance
 execute at @e[type=marker,tag=rv.centro,limit=1] run setblock ~ ~2 ~ minecraft:lantern[hanging=true]
 kill @e[type=armor_stand,tag=rv.bot]
 scoreboard players set #bt rv.v 0
+scoreboard players set #pausa rv.v 0
+scoreboard players set #musica rv.v 0
+stopsound @a record ruleta:fondo
+stopsound @a player ruleta:latidos
+rvcine off

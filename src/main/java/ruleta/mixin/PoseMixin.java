@@ -27,6 +27,13 @@ public class PoseMixin<T extends LivingEntity> {
         float onda = (float) Math.sin(e.t() / 2.5f);
         ModelPart d = model.rightArm, i = model.leftArm;
         switch (e.tipo()) {
+            case "enojado" -> {
+                ruleta$mover(d, -0.95f, -0.75f, 0, s); ruleta$mover(i, -0.95f, 0.75f, 0, s);
+                model.head.pitch = 0.22f;
+                model.head.yaw += (float) Math.sin(e.t() / 17f + entity.getId()) * 0.55f;
+                model.hat.copyTransform(model.head);
+            }
+            case "aimlong" -> { ruleta$mover(d, -1.57f + model.head.pitch, model.head.yaw, 0, s); ruleta$mover(i, -1.35f, 0.5f, 0, s); }
             case "aim" -> { ruleta$mover(d, -1.57f + model.head.pitch, model.head.yaw, 0, s); ruleta$mover(i, -1.35f, 0.5f, 0, s); }
             case "aimself" -> { ruleta$mover(d, -1.9f, -0.75f, 0, s); ruleta$mover(i, -1.2f, 0.6f, 0, s); }
             case "emote_arriba", "emote_abajo", "emote_senalar" -> ruleta$mover(d, -1.57f, model.head.yaw, 0, s);

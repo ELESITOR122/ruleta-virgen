@@ -7,3 +7,5 @@ execute if score #bala rv.v matches 1 run title @a[tag=rv.blanco] times 0 15 8
 execute if score #bala rv.v matches 1 run title @a[tag=rv.blanco] subtitle {"text":"estás empapado","color":"white"}
 execute if score #bala rv.v matches 1 run title @a[tag=rv.blanco] title {"text":"¡SPLASH!","color":"aqua","bold":true}
 execute if score #bala rv.v matches 0 as @e[tag=rv.tirador] run function ruleta:seco
+execute if score #bala rv.v matches 1 run execute as @a at @s run playsound ruleta:disparo player @s ~ ~ ~ 1
+rvfx @a[tag=rv.tirador] recoil

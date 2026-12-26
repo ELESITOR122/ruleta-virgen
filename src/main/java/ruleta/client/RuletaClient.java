@@ -22,6 +22,7 @@ public class RuletaClient implements ClientModInitializer {
         });
         ClientPlayNetworking.registerGlobalReceiver(FxPayload.ID, (payload, context) ->
             Anim.recibir(payload.entidad(), payload.tipo(), context.player().getId() == payload.entidad()));
+        ClientPlayNetworking.registerGlobalReceiver(ruleta.CinePayload.ID, (payload, context) -> CineCliente.recibir(payload));
         LivingEntityFeatureRendererRegistrationCallback.EVENT.register((type, renderer, helper, ctx) -> {
             if (type == EntityType.PLAYER && renderer instanceof PlayerEntityRenderer player) {
                 helper.register(new ExtraFeature(player));
