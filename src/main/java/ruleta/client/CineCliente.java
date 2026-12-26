@@ -2,7 +2,9 @@ package ruleta.client;
 
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
+import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.entity.Entity;
+import net.minecraft.util.Identifier;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
 import ruleta.CinePayload;
@@ -84,12 +86,35 @@ public final class CineCliente {
         return new Toma(desde, yaw, pitch);
     }
 
+    private static final Identifier FINISH = Identifier.of("ruleta", "textures/gui/finish.png");
+
+    /** El letrero viene en el paquete de sonidos; sin el, se escribe con texto. */
+    private static void dibujarFinish(DrawContext ctx, int w, int h) {
+        var mc = MinecraftClient.getInstance();
+        // entra de golpe: grande y se asienta en su tamano
+        float golpe = actual.plano().equals("cara") ? 1f + 0.6f * (1f - suave(t() / 5f)) : 1f;
+        int ancho = (int) (w * 0.62f * golpe);
+        int alto = ancho * 156 / 870;
+        int x = (w - ancho) / 2, y = (int) (h * 0.68f) - alto / 2;
+        if (mc.getResourceManager().getResource(FINISH).isPresent()) {
+            RenderSystem.enableBlend();
+            ctx.drawTexture(FINISH, x, y, ancho, alto, 0f, 0f, 870, 156, 870, 156);
+            RenderSystem.disableBlend();
+        } else {
+            ctx.drawCenteredTextWithShadow(mc.textRenderer, "FINISH HIM", w / 2, y, 0xFFCC2222);
+        }
+    }
+
     public static void dibujar(DrawContext ctx) {
         var mc = MinecraftClient.getInstance();
         int w = ctx.getScaledWindowWidth(), h = ctx.getScaledWindowHeight();
         int franja = (int) (h * 0.12f * suave(t() / 6f + 0.5f));
         ctx.fill(0, 0, w, franja, 0xFF000000);
         ctx.fill(0, h - franja, w, h, 0xFF000000);
+        if (actual.texto().equals("FINISH")) {
+            dibujarFinish(ctx, w, h);
+            return;
+        }
         String[] lineas = actual.texto().split("\n");
         for (int i = 0; i < lineas.length; i++) {
             if (lineas[i].isEmpty()) continue;
