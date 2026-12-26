@@ -912,14 +912,14 @@
   },
   "firstperson_righthand": {
    "translation": [
-    1,
+    0,
     2,
     0
    ],
    "scale": [
-    0.7,
-    0.7,
-    0.7
+    0.42,
+    0.42,
+    0.42
    ]
   },
   "gui": {

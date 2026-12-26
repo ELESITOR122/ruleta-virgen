@@ -26,13 +26,28 @@ public abstract class HandMixin {
     private void ruleta$manos(float tickDelta, MatrixStack m, VertexConsumerProvider.Immediate v, ClientPlayerEntity player, int light, CallbackInfo ci) {
         if (ruleta.client.CineCliente.activa()) { ci.cancel(); return; }
         Anim.Estado e = Anim.de(player.getId());
-        if (e == null) return;
-        if (e.tipo().equals("enojado")) return;
+        if (e == null || e.tipo().equals("enojado")) {
+            var enMano = player.getMainHandStack();
+            if (!ruleta.Objetos.esDelJuego(enMano)) return;
+            // sostener: tu brazo con tu skin y el objeto, respirando un poco
+            ci.cancel();
+            float aire = (float) Math.sin(System.currentTimeMillis() / 450.0) * 0.012f;
+            boolean pistola = enMano.get(net.minecraft.component.DataComponentTypes.CUSTOM_MODEL_DATA) != null
+                && enMano.get(net.minecraft.component.DataComponentTypes.CUSTOM_MODEL_DATA).value() == 7101;
+            ruleta$brazo(r(player), m, v, light, player, 1, -0.12f, 0.06f + aire, 0f, null);
+            if (pistola) ruleta$brazo(r(player), m, v, light, player, -1, -0.1f, -0.12f + aire, 0f, null);
+            m.push();
+            m.translate(pistola ? 0.4f : 0.48f, -0.42f + aire, -0.72f);
+            ((HeldItemRenderer) (Object) this).renderItem(player, enMano, ModelTransformationMode.FIRST_PERSON_RIGHT_HAND, false, m, v, light);
+            m.pop();
+            v.draw();
+            return;
+        }
         ci.cancel();
         float s = e.suave();
         float t = e.t();
         String tipo = e.tipo();
-        PlayerEntityRenderer r = (PlayerEntityRenderer) MinecraftClient.getInstance().getEntityRenderDispatcher().<ClientPlayerEntity>getRenderer(player);
+        PlayerEntityRenderer r = r(player);
 
         if (tipo.startsWith("aim")) {
             boolean yo = tipo.equals("aimself");
@@ -58,6 +73,10 @@ public abstract class HandMixin {
             if (gesto.equals("aplauso")) ruleta$brazo(r, m, v, light, player, -1, -0.22f * s - junta, -0.6f * (1 - s) + 0.22f * s, 0f, gesto);
         }
         v.draw();
+    }
+
+    private static PlayerEntityRenderer r(ClientPlayerEntity player) {
+        return (PlayerEntityRenderer) MinecraftClient.getInstance().getEntityRenderDispatcher().<ClientPlayerEntity>getRenderer(player);
     }
 
     /** Mismas transformaciones que el brazo vacio de Minecraft, mas un desplazamiento. */
