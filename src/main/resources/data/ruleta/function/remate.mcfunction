@@ -8,6 +8,4 @@ execute unless score @e[tag=rv.blanco,limit=1] rv.vidas <= #dmg rv.v run return 
 scoreboard players set #pausa rv.v 70
 rvcine finish
 execute as @a at @s run playsound ruleta:finish player @s ~ ~ ~ 1
-title @a times 5 40 10
-title @a subtitle {"text":"acábalo","color":"gray"}
-title @a title {"text":"FINISH HIM","color":"dark_red","bold":true}
+

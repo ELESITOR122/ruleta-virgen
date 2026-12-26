@@ -77,9 +77,9 @@ public final class Cine {
             case "finish" -> {
                 if (tirador.isEmpty() || blanco.isEmpty()) return;
                 Entity t = tirador.get(0), b = blanco.get(0);
-                todos("cara", b, null, "");
+                todos("cara", b, null, "FINISH");
                 en(2, () -> fx(t, "aimlong"));
-                en(32, () -> todos("final", t, null, ""));
+                en(32, () -> todos("final", t, null, "FINISH"));
                 en(70, () -> todos("duelo", t, b, ""));
             }
             case "victoria" -> {
