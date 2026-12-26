@@ -30,3 +30,4 @@ scoreboard players set #musica rv.v 0
 stopsound @a record ruleta:fondo
 stopsound @a player ruleta:latidos
 rvcine off
+function ruleta:luz/apagar

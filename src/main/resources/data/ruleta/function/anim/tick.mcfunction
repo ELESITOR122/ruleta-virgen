@@ -33,5 +33,8 @@ execute if score #anim rv.v matches 20 if score #bala rv.v matches 1 if score #t
 execute if score #anim rv.v matches 18 if score #bala rv.v matches 0 run effect clear @a minecraft:darkness
 execute if score #anim rv.v matches 18 if score #bala rv.v matches 0 run rvfx @a[tag=rv.tirador] wide
 execute if score #anim rv.v matches 20 if score #bala rv.v matches 0 run execute as @e[tag=rv.blanco] at @s run playsound minecraft:entity.player.breath master @s ~ ~ ~ 1 1
+execute if score #anim rv.v matches 19 run function ruleta:luz/apagar
+execute if score #anim rv.v matches 21 if score #bala rv.v matches 1 run function ruleta:luz/destello
+execute if score #anim rv.v matches 23 run function ruleta:luz/apagar
 scoreboard players add #anim rv.v 1
 execute if score #anim rv.v matches 32.. run function ruleta:resolver

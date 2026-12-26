@@ -9,3 +9,6 @@ execute if score #bala rv.v matches 1 run title @a[tag=rv.blanco] title {"text":
 execute if score #bala rv.v matches 0 as @e[tag=rv.tirador] run function ruleta:seco
 execute if score #bala rv.v matches 1 run execute as @a at @s run playsound ruleta:disparo player @s ~ ~ ~ 1
 rvfx @a[tag=rv.tirador] recoil
+execute if score #bala rv.v matches 1 run function ruleta:luz/destello
+execute if score #bala rv.v matches 1 run rvfx @a destello
+execute if score #bala rv.v matches 1 run rvfx @e[tag=rv.blanco] cegado

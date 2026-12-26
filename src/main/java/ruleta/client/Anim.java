@@ -29,6 +29,8 @@ public final class Anim {
             case "on" -> enJuego = true;
             case "off" -> enJuego = false;
             case "nada" -> ACTIVAS.remove(id);
+            case "destello" -> { if (soyYo) Destello.disparo(); }
+            case "cegado" -> { if (soyYo) Destello.golpe(); }
             default -> {
                 if (soyYo && tipo.equals("aimself")) latido = ahora;
                 float dura = tipo.equals("enojado") ? 2000f : tipo.equals("aimlong") ? 110f : tipo.startsWith("aim") ? 30f : tipo.startsWith("use_") ? 28f : 44f;

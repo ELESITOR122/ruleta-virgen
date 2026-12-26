@@ -11,10 +11,16 @@ import ruleta.client.CineCliente;
 
 @Mixin(InGameHud.class)
 public class HudMixin {
+    @Inject(method = "render", at = @At("TAIL"))
+    private void ruleta$destello(DrawContext context, RenderTickCounter tickCounter, CallbackInfo ci) {
+        ruleta.client.Destello.dibujar(context);
+    }
+
     @Inject(method = "render", at = @At("HEAD"), cancellable = true)
     private void ruleta$cine(DrawContext context, RenderTickCounter tickCounter, CallbackInfo ci) {
         if (CineCliente.activa()) {
             CineCliente.dibujar(context);
+            ruleta.client.Destello.dibujar(context);
             ci.cancel();
         }
     }
