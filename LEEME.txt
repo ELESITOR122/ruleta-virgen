@@ -1,0 +1,6 @@
+Ruleta Virgen 2.0 - codigo fuente (sin compilar)
+
+Sube TODO el contenido de esta carpeta (incluida .github) a un repositorio de GitHub.
+En la pestana Actions, al terminar "compilar", descarga RuletaVirgen-jar.
+En la carpeta mods usa el .jar que NO termina en -sources. Los 6 deben tenerlo, con Fabric API.
+Tecla G: rueda de gestos.

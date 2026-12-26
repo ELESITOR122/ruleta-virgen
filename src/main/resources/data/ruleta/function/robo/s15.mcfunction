@@ -1,0 +1,2 @@
+item replace entity @s weapon.mainhand from entity @e[tag=rv.blanco,limit=1] container.15
+item replace entity @e[tag=rv.blanco,limit=1] container.15 with minecraft:air

@@ -1,0 +1,6 @@
+{
+ "parent": "ruleta:item/pmanos",
+ "textures": {
+  "s": "ruleta:item/manga3"
+ }
+}

@@ -1,0 +1,6 @@
+{
+ "parent": "ruleta:item/sostiene",
+ "textures": {
+  "s": "ruleta:item/manga2"
+ }
+}

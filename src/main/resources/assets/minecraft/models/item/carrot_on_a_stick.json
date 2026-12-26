@@ -1,0 +1,248 @@
+{
+ "parent": "minecraft:item/handheld_rod",
+ "textures": {
+  "layer0": "minecraft:item/carrot_on_a_stick"
+ },
+ "overrides": [
+  {
+   "predicate": {
+    "custom_model_data": 7101
+   },
+   "model": "ruleta:item/pistola"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 7102
+   },
+   "model": "ruleta:item/lupa"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 7103
+   },
+   "model": "ruleta:item/refresco"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 7104
+   },
+   "model": "ruleta:item/galleta"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 7105
+   },
+   "model": "ruleta:item/turbo"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 7106
+   },
+   "model": "ruleta:item/cinta"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 7107
+   },
+   "model": "ruleta:item/telefono"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 7108
+   },
+   "model": "ruleta:item/inversor"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 7109
+   },
+   "model": "ruleta:item/guante"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 7201
+   },
+   "model": "ruleta:item/pmanos1"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 7202
+   },
+   "model": "ruleta:item/pmanos2"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 7203
+   },
+   "model": "ruleta:item/pmanos3"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 7204
+   },
+   "model": "ruleta:item/pmanos4"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 7205
+   },
+   "model": "ruleta:item/pmanos5"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 7206
+   },
+   "model": "ruleta:item/pmanos6"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 7211
+   },
+   "model": "ruleta:item/pyo1"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 7212
+   },
+   "model": "ruleta:item/pyo2"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 7213
+   },
+   "model": "ruleta:item/pyo3"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 7214
+   },
+   "model": "ruleta:item/pyo4"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 7215
+   },
+   "model": "ruleta:item/pyo5"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 7216
+   },
+   "model": "ruleta:item/pyo6"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 7221
+   },
+   "model": "ruleta:item/sostiene1"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 7222
+   },
+   "model": "ruleta:item/sostiene2"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 7223
+   },
+   "model": "ruleta:item/sostiene3"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 7224
+   },
+   "model": "ruleta:item/sostiene4"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 7225
+   },
+   "model": "ruleta:item/sostiene5"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 7226
+   },
+   "model": "ruleta:item/sostiene6"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 7300
+   },
+   "model": "ruleta:item/emotes"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 7301
+   },
+   "model": "ruleta:item/g_arriba"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 7302
+   },
+   "model": "ruleta:item/g_abajo"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 7303
+   },
+   "model": "ruleta:item/g_medio"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 7304
+   },
+   "model": "ruleta:item/g_paz"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 7305
+   },
+   "model": "ruleta:item/g_saludo"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 7306
+   },
+   "model": "ruleta:item/g_senalar"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 7307
+   },
+   "model": "ruleta:item/g_puno"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 7308
+   },
+   "model": "ruleta:item/g_ok"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 7309
+   },
+   "model": "ruleta:item/g_rock"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 7310
+   },
+   "model": "ruleta:item/g_aplauso"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 7400
+   },
+   "model": "ruleta:item/agua"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 7401
+   },
+   "model": "ruleta:item/aire"
+  }
+ ]
+}

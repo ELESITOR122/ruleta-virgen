@@ -1,0 +1,6 @@
+{
+ "parent": "ruleta:item/pyo",
+ "textures": {
+  "s": "ruleta:item/manga5"
+ }
+}
